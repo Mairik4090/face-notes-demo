@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Woher kenne ich dich? · Face Tracking</title>
+  <style>
+  * { box-sizing:border-box }
+  body { margin:0; padding:clamp(1rem,5vw,4.5rem); background:#fbf8f2; color:#241e29; font:1.07rem/1.6 system-ui,sans-serif; min-height:100svh; display:grid; place-items:center }
+  main { max-width:59rem; display:grid; grid-template-columns:1fr 1.1fr; gap:clamp(1.3rem,6vw,5rem); align-items:center }
+  h1 { font-size:clamp(2.4rem,5.6vw,4.75rem); line-height:1; letter-spacing:-.055em; margin:.85rem 0 1.3rem; text-wrap:balance }
+  p { margin:0; text-wrap:pretty }
+  small { color:var(--accent-text,#6025a9); font-weight:700; font-size:1rem }
+  .fn { padding:clamp(.85rem,3vw,1.8rem); background:#fff; border-radius:1.7rem; box-shadow:0 12px 50px #33245310 }
+  @media(max-width:46rem) { main { grid-template-columns:minmax(0,1fr); max-width:30rem } h1 { margin:.6rem 0 } }
+  @media(prefers-color-scheme:dark) {
+    :root { --label:#fbf8f2; --accent-text:#cca7ff; color-scheme:dark }
+    body { background:#1c1820; color:var(--label) } .fn { background:#332c39 }
+  }
+  .fn { --grape:#5525a2; --ink:#251a40; --milk:#fffaf4; color:var(--label, var(--ink)); font-size:1rem; line-height:1.35; min-width:0; overflow-wrap:anywhere; }
+.fn [hidden],.fn .fn-guest,.fn[data-scene=unknown] .vision { display:none }
+.fn-stage { position:relative; isolation:isolate; display:grid; place-items:center; background:radial-gradient(ellipse at 52% 32%,#a461eb,#6742bf 66%,#4c349c); overflow:hidden; border-radius:1rem; }
+.fn-stage::before { content:''; position:absolute; inset:0; z-index:-1; background:repeating-linear-gradient(90deg,transparent 0 24px,#fff2 24px 38px,transparent 38px 44px) top / 100% 9px repeat-x; }
+.fn .vision,.fn .fn-guest { width:min(100%,17.5rem); margin:0; background:none; border-radius:0; box-shadow:none; aspect-ratio:3/2; overflow:visible; transform:none }
+.fn .vision>svg { display:block; width:100%; overflow:visible }
+.fn .vision>svg>g:first-child,.fn .vision>svg>g:last-child { display:none }
+.fn .bracket { opacity:.45 }
+.fn-time { position:absolute; left:.6rem; bottom:.55rem; background:var(--ink); color:#fff; font-weight:600; padding:.28rem .65rem; border-radius:1rem; font-size:.84rem; max-width:calc(100% - 1.2rem) }
+.fn:not([data-scene=meet]) .fn-stage { background:radial-gradient(ellipse at 40% 40%,#94eee1,#368b8b) }
+.fn:not([data-scene=meet]) .fn-stage::before { background:linear-gradient(155deg,transparent 50%,#fffcfa42 50%),linear-gradient(24deg,#0d535f40 33%,transparent 33%) }
+.fn[data-scene=known] .bracket { opacity:1; stroke-width:7; stroke:#fff }
+.fn[data-scene=known] .target>g:first-of-type { transform:rotate(5deg); transform-origin:center }
+.fn[data-scene=unknown] .fn-guest { display:block }
+.fn-caption { display:grid; margin-block:1rem .42rem; gap:.3rem }
+.fn-caption strong { font-size:1.19rem; letter-spacing:-.02em; line-height:1.25 }
+.fn-caption span:empty { display:none }
+.fn-caption span { padding:.85rem 1rem; border-radius:.75rem; background:#ffedaf; color:var(--ink); font-weight:550 }
+.fn[data-scene=unknown] .fn-caption span { background:#ebe6f6 }
+.fn fieldset { display:grid; gap:.42rem; min-inline-size:0; padding:0; border:none; margin:0 }
+.fn legend { padding:0; margin-bottom:.55rem; line-height:1.4; font-size:.96rem }
+.fn label { display:flex; gap:.6rem; align-items:center; border-radius:.75rem; padding:.53rem .7rem; border:1px solid #a692c3; min-height:44px; cursor:pointer; font-size:.95rem; line-height:1.3; color:var(--ink); background:var(--milk) }
+.fn label:has(:checked) { background:#ffedaf; border-color:#bb8535 }
+.fn input { flex:none; margin:0; width:1.12rem; height:1.12rem; accent-color:var(--grape); color-scheme:light; cursor:pointer }
+.fn-actions { display:flex; gap:.25rem .75rem; align-items:center; flex-wrap:wrap; margin-top:1rem }
+.fn button { font:inherit; font-weight:650; border:0; padding:.7rem 1rem; min-height:46px; cursor:pointer; border-radius:1.6rem; overflow-wrap:anywhere; line-height:1.35; white-space:normal; flex:auto }
+.fn-go { background:var(--grape); color:white }
+.fn-go:hover { background:#401d77 }
+.fn-edit { background:transparent; color:inherit; text-decoration:underline; text-underline-offset:.2em }
+.fn button:focus-visible,.fn label:has(:focus-visible) { outline:3px solid var(--accent-text,var(--grape)); outline-offset:3px }
+@media (prefers-reduced-motion:no-preference) {
+ .fn[data-scene=known] .vision,.fn[data-scene=unknown] .fn-guest { animation:fn-enter .36s ease-out }
+ .fn[data-scene=known] .fn-caption span { animation:fn-note .32s ease-out both }
+ @keyframes fn-enter { from { opacity:0; transform:translateX(15%) rotate(9deg) } }
+ @keyframes fn-note { from { opacity:0; transform:translateY(.6rem) rotate(-2deg) } }
+}
+  </style>
+</head>
+<body>
+  <main>
+    <div><small>Face Tracking · Webdemo</small>
+      <h1>Woher kenne ich dich?</h1>
+      <p>Du lernst Mika beim Filmabend kennen. Wähle eine Notiz und schau, was dir die App beim nächsten Treffen zeigt. Die Webdemo spielt das mit gezeichneten Figuren durch. Deine Kamera bleibt aus.</p>
+    </div>
+    <noscript>Für das interaktive Beispiel brauchst du JavaScript.</noscript>
+    <div class="fn" data-scene="meet">
+      <div class="fn-stage" aria-hidden="true">
+        <div class="art vision" aria-hidden="true">
+    <svg viewBox="0 0 480 320" fill="none">
+      <g stroke="#cfc8ff" stroke-width="1" opacity=".29"><path d="M0 105H480 M0 215H480 M163 0V320 M317 0V320" stroke-dasharray="4 5"/></g>
+      <g class="target">
+        <path d="M116 162C114 84 198 30 277 53C364 78 399 169 339 232C290 286 174 288 134 222Q111 194 116 162Z" fill="#281849"/>
+        <g transform="rotate(-9 240 160)">
+        <path d="M122 146C126 66 215 26 286 53C364 83 395 183 327 235C266 280 163 265 130 200Q117 177 122 146Z" fill="#ff8250" stroke="#291947" stroke-width="5"/>
+        <path d="M145 123Q160 71 224 62" stroke="#ffb57e" stroke-width="8" stroke-linecap="round"/>
+        <g stroke="#251a40" stroke-width="5" fill="#fffbed">
+          <ellipse cx="198" cy="142" rx="39" ry="51"/><ellipse cx="280" cy="142" rx="39" ry="51"/>
+        </g>
+        <g class="pupils" fill="#23183d"><ellipse cx="210" cy="147" rx="18" ry="27"/><ellipse cx="278" cy="147" rx="18" ry="27"/>
+          <g fill="#fffbed"><circle cx="205" cy="137" r="6.5"/><circle cx="273" cy="137" r="6.5"/></g></g>
+        <path d="M228 211q18 17 38 0" stroke="#251a40" stroke-width="6" stroke-linecap="round"/>
+        <path d="M164 193l-6 10m21-9-6 10m142-10-6 10m21-10-6 10" stroke="#d63c43" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g class="bracket" stroke="#c0ffdf" stroke-width="5" stroke-linecap="round">
+        <path d="M144 40h-31q-11 0-11 11v31m276 0V51q0-11-11-11h-31M102 238v31q0 11 11 11h31m192 0h31q11 0 11-11v-31"/>
+        <path d="M220 40h40M220 280h40M102 143v34M378 143v34" stroke-width="2.5"/></g>
+      </g>
+      <g fill="#f3eaff"><circle cx="29" cy="31" r="5" fill="#acffb9"/>
+        <text x="44" y="37" font-size="16" font-family="Space Mono, monospace">AF</text>
+        <path d="M413 287h5v9h-5zm9-6h5v15h-5zm9-6h5v21h-5zm9-6h5v27h-5z"/></g>
+    </svg></div><svg class="fn-guest" viewBox="0 0 480 320" aria-hidden="true">
+      <g transform="rotate(8 240 160)" stroke="#251a40" stroke-width="6">
+        <rect x="134" y="52" width="216" height="218" rx="63" fill="#251a40"/>
+        <rect x="130" y="42" width="216" height="218" rx="63" fill="#b9ddff"/>
+        <path d="M151 102q0-36 46-40" fill="none" stroke="#e0f6ff" stroke-linecap="round"/>
+        <g fill="#fffbed"><circle cx="191" cy="142" r="44"/><circle cx="285" cy="142" r="44"/></g>
+        <ellipse cx="176" cy="136" rx="14" ry="20"/><ellipse cx="271" cy="136" rx="14" ry="20"/>
+        <path d="M202 209q33 28 62-2" fill="none" stroke-linecap="round"/>
+      </g></svg>
+        <span class="fn-time">Filmabend</span>
+      </div>
+      <div class="fn-caption" role="status" aria-atomic="true">
+        <strong>Mika</strong><span></span>
+      </div>
+      <fieldset><legend>Was möchtest du dir merken?</legend>
+        <label><input type="radio" name="film-note" checked><span>Mika den Kurzfilm schicken</span></label><label><input type="radio" name="film-note" ><span>Mika zum nächsten Dreh einladen</span></label>
+      </fieldset>
+      <div class="fn-actions">
+        <button type="button" class="fn-go">Mika wiedersehen →</button>
+        <button type="button" class="fn-edit" hidden>Notiz ändern</button>
+      </div>
+    </div>
+  </main>
+  <script>
+// Fictional scenes only. The selected note lives in this page's radio group.
+(() => {
+  const t = (de, en) => document.documentElement.lang === 'en' ? en : de;
+  for (const card of document.querySelectorAll('.fn[data-scene]')) {
+    const find = selector => card.querySelector(selector);
+    const choices = find('fieldset');
+    const go = find('.fn-go');
+    const edit = find('.fn-edit');
+    const title = find('.fn-caption strong');
+    const note = find('.fn-caption span');
+    const time = find('.fn-time');
+    const initial = {title: title.textContent, time: time.textContent, go: go.textContent};
+    function show(scene) {
+      const first = scene === 'meet';
+      const match = scene === 'known';
+      const later = t('Eine Woche später', 'A week later');
+      card.dataset.scene = scene;
+      choices.hidden = !first;
+      edit.hidden = first;
+      time.textContent = first ? initial.time : later;
+      title.textContent = first ? initial.title : match
+        ? t('Mika wiedererkannt', 'Mika recognised')
+        : t('Kein Eintrag', 'No match');
+      note.textContent = first ? '' : match
+        ? find('input:checked + span').textContent
+        : t('Für diese Person ist keine Notiz hinterlegt.', 'There’s no note for this person.');
+      go.textContent = match ? t('Andere Person ansehen', 'See someone else') + ' →' : initial.go;
+    }
+    go.addEventListener('click', () => show(card.dataset.scene === 'known' ? 'unknown' : 'known'));
+    edit.addEventListener('click', () => {
+      show('meet');
+      find('input:checked').focus();
+    });
+    card.closest('dialog')?.addEventListener('close', () => {
+      find('input').checked = true;
+      show('meet');
+    });
+  }
+})();
+  </script>
+</body>
+</html>

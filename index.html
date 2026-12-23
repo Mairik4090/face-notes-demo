@@ -18,20 +18,39 @@
     :root { --label:#fbf8f2; --accent-text:#cca7ff; color-scheme:dark }
     body { background:#1c1820; color:var(--label) } .fn { background:#332c39 }
   }
-  .fn { --grape:#5525a2; --ink:#251a40; --milk:#fffaf4; color:var(--label, var(--ink)); font-size:1rem; line-height:1.35; min-width:0; overflow-wrap:anywhere; }
-.fn [hidden],.fn .fn-guest,.fn[data-scene=unknown] .vision { display:none }
-.fn-stage { position:relative; isolation:isolate; display:grid; place-items:center; background:radial-gradient(ellipse at 52% 32%,#a461eb,#6742bf 66%,#4c349c); overflow:hidden; border-radius:1rem; }
-.fn-stage::before { content:''; position:absolute; inset:0; z-index:-1; background:repeating-linear-gradient(90deg,transparent 0 24px,#fff2 24px 38px,transparent 38px 44px) top / 100% 9px repeat-x; }
-.fn .vision,.fn .fn-guest { width:min(100%,17.5rem); margin:0; background:none; border-radius:0; box-shadow:none; aspect-ratio:3/2; overflow:visible; transform:none }
-.fn .vision>svg { display:block; width:100%; overflow:visible }
-.fn .vision>svg>g:first-child,.fn .vision>svg>g:last-child { display:none }
-.fn .bracket { opacity:.45 }
-.fn-time { position:absolute; left:.6rem; bottom:.55rem; background:var(--ink); color:#fff; font-weight:600; padding:.28rem .65rem; border-radius:1rem; font-size:.84rem; max-width:calc(100% - 1.2rem) }
-.fn:not([data-scene=meet]) .fn-stage { background:radial-gradient(ellipse at 40% 40%,#94eee1,#368b8b) }
-.fn:not([data-scene=meet]) .fn-stage::before { background:linear-gradient(155deg,transparent 50%,#fffcfa42 50%),linear-gradient(24deg,#0d535f40 33%,transparent 33%) }
-.fn[data-scene=known] .bracket { opacity:1; stroke-width:7; stroke:#fff }
-.fn[data-scene=known] .target>g:first-of-type { transform:rotate(5deg); transform-origin:center }
-.fn[data-scene=unknown] .fn-guest { display:block }
+.fn { --grape:#5525a2; --ink:#251a40; --milk:#fffaf4; color:var(--label, var(--ink)); font-size:1rem; line-height:1.35; min-width:0; overflow-wrap:anywhere; container-type:inline-size }
+.fn [hidden] {display:none!important}
+.fn-stage {position:relative; isolation:isolate; display:grid; overflow:hidden; border-radius:1rem; background:radial-gradient(ellipse at 52% 32%,#a461eb,#6742bf 66%,#4c349c)}
+.fn-stage::before {content:'';position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 24px,#fff2 24px 38px,transparent 38px 44px) top / 100% 9px repeat-x}
+.fn-crowd {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;margin:auto;width:min(100%,32rem);height:clamp(9.4rem,52cqw,13rem);padding: .6rem 3% 2.15rem;gap:1%}
+.fn-face {appearance:none;display:grid;place-items:center;position:relative;min-width:0;width:100%;min-height:44px;max-height:100%;aspect-ratio:1;padding:0;background:transparent;color:inherit;border:0;border-radius:20%;cursor:pointer;opacity:1;touch-action:manipulation;overflow:visible}
+.fn-face > * {pointer-events:none;grid-area:1/1}
+.fn-face > svg {width:86%;height:auto;overflow:visible}
+.fn .vision {display:block;width:96%;max-width:none;aspect-ratio:1;margin:0;background:none;border-radius:0;box-shadow:none;overflow:visible;transform:none}
+.fn .vision>svg {display:block;width:100%;overflow:visible}
+.fn .vision>svg>g:first-child,.fn .vision>svg>g:last-child,.fn .bracket {display:none}
+.fn .vision .target,.fn .vision .pupils {transform:none}
+.fn[data-scene=meet] .fn-face {display:none}
+.fn[data-scene=meet] .fn-face[data-person=mika] {display:grid;grid-column:1/-1;width:clamp(7.5rem,38cqw,10rem);justify-self:center;cursor:default}
+.fn .fn-face::after {content:'';position:absolute;inset:1%;border-radius:16%;background:
+  linear-gradient(currentColor,currentColor) left top/20% 3px,
+  linear-gradient(currentColor,currentColor) left top/3px 20%,
+  linear-gradient(currentColor,currentColor) right top/20% 3px,
+  linear-gradient(currentColor,currentColor) right top/3px 20%,
+  linear-gradient(currentColor,currentColor) right bottom/20% 3px,
+  linear-gradient(currentColor,currentColor) right bottom/3px 20%,
+  linear-gradient(currentColor,currentColor) left bottom/20% 3px,
+  linear-gradient(currentColor,currentColor) left bottom/3px 20%;
+  background-repeat:no-repeat;color:white;opacity:0;border-radius:0;pointer-events:none}
+.fn[data-scene=meet] .fn-face::after {color:#dcceff;opacity:.65}
+.fn .fn-face[aria-pressed=true]::after {opacity:1}
+.fn[data-scene=unknown] .fn-face[aria-pressed=true]::after {color:#ffe49e}
+.fn:not([data-scene=meet]) .fn-stage {background:radial-gradient(ellipse at 40% 40%,#91e4d7,#297578)}
+.fn:not([data-scene=meet]) .fn-stage::before {background:linear-gradient(155deg,transparent 50%,#fffcfa42 50%),linear-gradient(24deg,#0d535f40 33%,transparent 33%)}
+.fn:not([data-scene=meet]) .fn-face[aria-pressed=false] > * {transform:scale(.88)}
+.fn-time {position:absolute;left:.6rem;bottom:.5rem;background:var(--ink);color:#fff;font-weight:600;padding:.24rem .65rem;border-radius:1rem;font-size:.81rem;max-width:calc(100% - 1.2rem);pointer-events:none}
+.fn .fn-tip {margin:.75rem 0 0;font:inherit;font-size:.94rem;line-height:1.45}
+.fn .fn-face:focus-visible {outline:3px solid #251a40;outline-offset:2px}
 .fn-caption { display:grid; margin-block:1rem .42rem; gap:.3rem }
 .fn-caption strong { font-size:1.19rem; letter-spacing:-.02em; line-height:1.25 }
 .fn-caption span:empty { display:none }
@@ -43,16 +62,18 @@
 .fn label:has(:checked) { background:#ffedaf; border-color:#bb8535 }
 .fn input { flex:none; margin:0; width:1.12rem; height:1.12rem; accent-color:var(--grape); color-scheme:light; cursor:pointer }
 .fn-actions { display:flex; gap:.25rem .75rem; align-items:center; flex-wrap:wrap; margin-top:1rem }
-.fn button { font:inherit; font-weight:650; border:0; padding:.7rem 1rem; min-height:46px; cursor:pointer; border-radius:1.6rem; overflow-wrap:anywhere; line-height:1.35; white-space:normal; flex:auto }
+.fn-actions button { font:inherit; font-weight:650; border:0; padding:.7rem 1rem; min-height:46px; cursor:pointer; border-radius:1.6rem; overflow-wrap:anywhere; line-height:1.35; white-space:normal; flex:auto }
 .fn-go { background:var(--grape); color:white }
 .fn-go:hover { background:#401d77 }
 .fn-edit { background:transparent; color:inherit; text-decoration:underline; text-underline-offset:.2em }
-.fn button:focus-visible,.fn label:has(:focus-visible) { outline:3px solid var(--accent-text,var(--grape)); outline-offset:3px }
+.fn-actions button:focus-visible,.fn label:has(:focus-visible) { outline:3px solid var(--accent-text,var(--grape)); outline-offset:3px }
 @media (prefers-reduced-motion:no-preference) {
- .fn[data-scene=known] .vision,.fn[data-scene=unknown] .fn-guest { animation:fn-enter .36s ease-out }
- .fn[data-scene=known] .fn-caption span { animation:fn-note .32s ease-out both }
- @keyframes fn-enter { from { opacity:0; transform:translateX(15%) rotate(9deg) } }
- @keyframes fn-note { from { opacity:0; transform:translateY(.6rem) rotate(-2deg) } }
+ .fn:not([data-scene=meet]) .fn-face[data-person=left] {animation:fn-left .54s cubic-bezier(.15,.83,.3,1.08) both}
+ .fn:not([data-scene=meet]) .fn-face[data-person=right] {animation:fn-right .57s .06s cubic-bezier(.15,.83,.3,1.08) both}
+ .fn:not([data-scene=meet]) .fn-face > * {transition:transform .18s ease-out}
+ .fn .fn-face::after {transition:opacity .15s ease-out}
+ @keyframes fn-left {from {transform:translateX(-130%) rotate(-18deg);opacity:0}}
+ @keyframes fn-right {from {transform:translateX(130%) rotate(18deg);opacity:0}}
 }
   </style>
 </head>
@@ -60,13 +81,23 @@
   <main>
     <div><small>Face Tracking · Webdemo</small>
       <h1>Woher kenne ich dich?</h1>
-      <p>Du lernst Mika beim Filmabend kennen. Wähle eine Notiz und schau, was dir die App beim nächsten Treffen zeigt. Die Webdemo spielt das mit gezeichneten Figuren durch. Deine Kamera bleibt aus.</p>
+      <p>Du lernst Mika beim Filmabend kennen. Speichere eine Notiz und schau, bei wem sie eine Woche später auftaucht. Alle Gesichter sind gezeichnet. Deine Kamera bleibt aus.</p>
     </div>
     <noscript>Für das interaktive Beispiel brauchst du JavaScript.</noscript>
     <div class="fn" data-scene="meet">
-      <div class="fn-stage" aria-hidden="true">
-        <div class="art vision" aria-hidden="true">
-    <svg viewBox="0 0 480 320" fill="none">
+      <div class="fn-stage">
+        <div class="fn-crowd" role="group" aria-label="Gesicht auswählen" aria-hidden="true"><button type="button" class="fn-face" data-person="left" aria-label="Blaues Gesicht links" aria-pressed="false" disabled><svg viewBox="0 0 200 200" aria-hidden="true" fill="#251a40" stroke="#251a40" stroke-width="5">
+      <g transform="rotate(-8 100 100)">
+        <rect x="22" y="34" width="158" height="152" rx="45"/>
+        <rect x="21" y="26" width="158" height="152" rx="45" fill="#8eceff"/>
+        <path d="M37 67q0-24 34-28" fill="none" stroke="#d8f6ff" stroke-width="8" stroke-linecap="round"/>
+        <g fill="#fffbed"><circle cx="70" cy="93" r="31"/><circle cx="133" cy="93" r="31"/></g>
+        <g stroke="none"><ellipse cx="81" cy="91" rx="11" ry="17"/><ellipse cx="144" cy="91" rx="11" ry="17"/>
+         <g fill="#fffbed"><circle cx="84" cy="84" r="4.3"/><circle cx="147" cy="84" r="4.3"/></g>
+         <g fill="#527dbd"><circle cx="53" cy="130" r="3"/><circle cx="65" cy="136" r="3"/><circle cx="149" cy="131" r="3"/><circle cx="139" cy="137" r="3"/></g></g>
+        <path d="M84 139q20 23 43-2" fill="none" stroke-linecap="round"/>
+      </g></svg></button><button type="button" class="fn-face" data-person="mika" aria-label="Mika, in der Mitte" aria-pressed="false" disabled><span class="art vision" aria-hidden="true">
+    <svg viewBox="80 0 320 320" fill="none">
       <g stroke="#cfc8ff" stroke-width="1" opacity=".29"><path d="M0 105H480 M0 215H480 M163 0V320 M317 0V320" stroke-dasharray="4 5"/></g>
       <g class="target">
         <path d="M116 162C114 84 198 30 277 53C364 78 399 169 339 232C290 286 174 288 134 222Q111 194 116 162Z" fill="#281849"/>
@@ -88,17 +119,21 @@
       <g fill="#f3eaff"><circle cx="29" cy="31" r="5" fill="#acffb9"/>
         <text x="44" y="37" font-size="16" font-family="Space Mono, monospace">AF</text>
         <path d="M413 287h5v9h-5zm9-6h5v15h-5zm9-6h5v21h-5zm9-6h5v27h-5z"/></g>
-    </svg></div><svg class="fn-guest" viewBox="0 0 480 320" aria-hidden="true">
-      <g transform="rotate(8 240 160)" stroke="#251a40" stroke-width="6">
-        <rect x="134" y="52" width="216" height="218" rx="63" fill="#251a40"/>
-        <rect x="130" y="42" width="216" height="218" rx="63" fill="#b9ddff"/>
-        <path d="M151 102q0-36 46-40" fill="none" stroke="#e0f6ff" stroke-linecap="round"/>
-        <g fill="#fffbed"><circle cx="191" cy="142" r="44"/><circle cx="285" cy="142" r="44"/></g>
-        <ellipse cx="176" cy="136" rx="14" ry="20"/><ellipse cx="271" cy="136" rx="14" ry="20"/>
-        <path d="M202 209q33 28 62-2" fill="none" stroke-linecap="round"/>
-      </g></svg>
+    </svg></span></button><button type="button" class="fn-face" data-person="right" aria-label="Gelbes Gesicht rechts" aria-pressed="false" disabled><svg viewBox="0 0 200 200" aria-hidden="true" fill="#251a40" stroke="#251a40" stroke-width="5">
+      <g transform="rotate(7 100 103)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M70 46q26-45 54-3l57 98q21 44-27 44H46q-46 0-27-43Z"/>
+        <path d="M70 39q26-45 54-3l57 98q21 44-27 44H46q-46 0-27-43Z" fill="#ffe16b"/>
+        <path d="M71 61Q92 20 109 40" stroke="#fff9cd" fill="none" stroke-width="8"/>
+        <path d="M29 108h142" fill="none"/>
+        <g fill="#fffbed"><circle cx="68" cy="110" r="28"/><circle cx="133" cy="110" r="28"/></g>
+        <g stroke="none"><ellipse cx="59" cy="110" rx="11" ry="15"/><ellipse cx="124" cy="110" rx="11" ry="15"/>
+        <g fill="#fffbed"><circle cx="56" cy="104" r="4"/><circle cx="121" cy="104" r="4"/></g>
+        <g fill="#ff9777"><ellipse cx="53" cy="143" rx="11" ry="6"/><ellipse cx="149" cy="143" rx="11" ry="6"/></g></g>
+        <path d="M88 144q14 11 25-2" fill="none"/>
+      </g></svg></button></div>
         <span class="fn-time">Filmabend</span>
       </div>
+      <p class="fn-tip" hidden>Zeig auf ein Gesicht oder tippe es an.</p>
       <div class="fn-caption" role="status" aria-atomic="true">
         <strong>Mika</strong><span></span>
       </div>
@@ -106,13 +141,13 @@
         <label><input type="radio" name="film-note" checked><span>Mika den Kurzfilm schicken</span></label><label><input type="radio" name="film-note" ><span>Mika zum nächsten Dreh einladen</span></label>
       </fieldset>
       <div class="fn-actions">
-        <button type="button" class="fn-go">Mika wiedersehen →</button>
+        <button type="button" class="fn-go">Mika mit Notiz speichern →</button>
         <button type="button" class="fn-edit" hidden>Notiz ändern</button>
       </div>
     </div>
   </main>
   <script>
-// Fictional scenes only. The selected note lives in this page's radio group.
+// The three drawings and the chosen note stay in this document.
 (() => {
   const t = (de, en) => document.documentElement.lang === 'en' ? en : de;
   for (const card of document.querySelectorAll('.fn[data-scene]')) {
@@ -123,31 +158,81 @@
     const title = find('.fn-caption strong');
     const note = find('.fn-caption span');
     const time = find('.fn-time');
-    const initial = {title: title.textContent, time: time.textContent, go: go.textContent};
-    function show(scene) {
-      const first = scene === 'meet';
-      const match = scene === 'known';
-      const later = t('Eine Woche später', 'A week later');
-      card.dataset.scene = scene;
-      choices.hidden = !first;
-      edit.hidden = first;
-      time.textContent = first ? initial.time : later;
-      title.textContent = first ? initial.title : match
-        ? t('Mika wiedererkannt', 'Mika recognised')
-        : t('Kein Eintrag', 'No match');
-      note.textContent = first ? '' : match
-        ? find('input:checked + span').textContent
-        : t('Für diese Person ist keine Notiz hinterlegt.', 'There’s no note for this person.');
-      go.textContent = match ? t('Andere Person ansehen', 'See someone else') + ' →' : initial.go;
+    const crowd = find('.fn-crowd');
+    const tip = find('.fn-tip');
+    const faces = [...crowd.querySelectorAll('button')];
+    const mika = find('[data-person="mika"]');
+    const initialTime = time.textContent;
+    let selected = null;
+    let current = null;
+    let savedNote = '';
+
+    function recognise(face) {
+      if (!selected || face === current) return;
+      current = face;
+      const match = face === mika;
+      card.dataset.scene = match ? 'known' : 'unknown';
+      for (const person of faces) person.setAttribute('aria-pressed', String(person === face));
+      title.textContent = match ? t('Mika wiedererkannt', 'Mika recognised') : t('Unbekannt', 'Unknown person');
+      note.textContent = match ? savedNote : t('Für dieses Gesicht gibt es keinen Eintrag.', 'No entry for this face.');
     }
-    go.addEventListener('click', () => show(card.dataset.scene === 'known' ? 'unknown' : 'known'));
+
+    function choose(face) {
+      if (face.disabled) return;
+      selected = face;
+      recognise(face);
+    }
+
+    function start() {
+      selected = current = null;
+      savedNote = '';
+      for (const face of faces) {
+        face.disabled = true;
+        face.setAttribute('aria-pressed', 'false');
+      }
+      card.dataset.scene = 'meet';
+      crowd.setAttribute('aria-hidden', 'true');
+      time.textContent = initialTime;
+      title.textContent = 'Mika';
+      note.textContent = '';
+      choices.hidden = go.hidden = false;
+      edit.hidden = tip.hidden = true;
+    }
+
+    go.addEventListener('click', () => {
+      savedNote = find('input:checked + span').textContent;
+      choices.hidden = go.hidden = true;
+      edit.hidden = tip.hidden = false;
+      time.textContent = t('Eine Woche später', 'A week later');
+      crowd.removeAttribute('aria-hidden');
+      for (const face of faces) face.disabled = false;
+      choose(mika);
+      mika.focus({preventScroll: true});
+      if (crowd.getBoundingClientRect().top < 0) crowd.scrollIntoView({block: 'center'});
+    });
+
+    faces.forEach((face, i) => {
+      face.addEventListener('click', () => choose(face));
+      face.addEventListener('focus', () => choose(face));
+      face.addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'touch') recognise(face);
+      });
+      face.addEventListener('keydown', event => {
+        const step = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
+        if (!step) return;
+        event.preventDefault();
+        faces[(i + step + faces.length) % faces.length].focus({preventScroll: true});
+      });
+    });
+    // Hover temporarily previews a face. A tap, click or key keeps the selection.
+    crowd.addEventListener('pointerleave', () => recognise(selected));
     edit.addEventListener('click', () => {
-      show('meet');
+      start();
       find('input:checked').focus();
     });
     card.closest('dialog')?.addEventListener('close', () => {
       find('input').checked = true;
-      show('meet');
+      start();
     });
   }
 })();
